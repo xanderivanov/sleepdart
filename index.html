@@ -11,7 +11,14 @@ addEventListener('error', e => {
 #hud{position:fixed;top:8px;left:8px;pointer-events:none;white-space:pre;text-shadow:0 0 4px #000}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body><div id="hud">loading…</div>
-<script type="module">
+<script type="module"><script>
+addEventListener('error', e => {
+  const d = document.createElement('div');
+  d.style.cssText='position:fixed;bottom:0;left:0;right:0;background:#400;color:#fbb;font:12px monospace;padding:8px;z-index:99;white-space:pre-wrap';
+  d.textContent = e.message + '\n' + (e.filename||'') + ':' + e.lineno;
+  document.body.appendChild(d);
+});
+</script>
 import * as THREE from 'three';
 import { VRButton } from 'three/addons/webxr/VRButton.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
