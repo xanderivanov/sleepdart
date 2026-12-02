@@ -46,24 +46,30 @@ floor.rotation.x = -Math.PI/2; scene.add(floor);
 
 /* ===== target ===== */
 const mat = new THREE.MeshStandardMaterial({ color:0x9a7b5f, roughness:0.8 });
+const bed = new THREE.Mesh(new THREE.BoxGeometry(1.2,0.1,2.0),
+  new THREE.MeshStandardMaterial({ color:0x2a2a3a }));
+bed.position.set(0,0.5,-1.6); scene.add(bed);
+
 const target = new THREE.Group(); target.position.set(0,0,-1.6); scene.add(target);
 const BASE = target.position.clone();
-const pelvis = new THREE.Group(); target.add(pelvis);
-
+const lie = new THREE.Group(); lie.rotation.x = -Math.PI/2; lie.position.y = 0.56; target.add(lie);
+const pelvis = new THREE.Group(); lie.add(pelvis);
 const placeholder = new THREE.Group(); pelvis.add(placeholder);
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22,0.9,8,16), mat);
-body.position.y = 0.75; placeholder.add(body);
+
+const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22,0.62,8,16), mat);
+body.position.y = 0.62; placeholder.add(body);
 const head = new THREE.Mesh(new THREE.SphereGeometry(0.16,20,16), mat);
-head.position.y = 1.35; placeholder.add(head);
+head.position.y = 1.15; placeholder.add(head);
+
 for (const s of [-1,1]) {
   const ear = new THREE.Mesh(new THREE.ConeGeometry(0.07,0.18,8), mat);
-  ear.position.set(0.1*s,1.5,0); ear.rotation.z = -0.35*s; placeholder.add(ear);
+  ear.position.set(0.09*s, 0.13, 0.02); ear.rotation.z = -0.35*s; head.add(ear);
 }
 const eyeMat = new THREE.MeshStandardMaterial({ color:0xffffff });
 const pupilMat = new THREE.MeshStandardMaterial({ color:0x111111 });
 const eyes = [];
 for (const s of [-1,1]) {
-  const eye = new THREE.Group(); eye.position.set(0.06*s,1.37,0.135); placeholder.add(eye);
+  const eye = new THREE.Group(); eye.position.set(0.06*s, 0.02, 0.135); head.add(eye);
   eye.add(new THREE.Mesh(new THREE.SphereGeometry(0.035,12,10), eyeMat));
   const p = new THREE.Mesh(new THREE.SphereGeometry(0.017,8,8), pupilMat);
   p.position.z = 0.026; eye.add(p); eyes.push(eye);
@@ -78,9 +84,6 @@ const armL = limb(0.24,0.045,-0.25,1.02), armR = limb(0.24,0.045,0.25,1.02);
 const legL = limb(0.32,0.065,-0.11,0.60), legR = limb(0.32,0.065,0.11,0.60);
 armL.rotation.z = 0.30; armR.rotation.z = -0.30;
 legL.rotation.z = -0.08; legR.rotation.z = 0.08;
-
-const parts = [armL,armR,legL,legR,head].map(o => ({ o, rest:o.quaternion.clone(), grabber:null, twitch:0 }));
-const DOWN = new THREE.Vector3(0,-1,0), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quaternion();
 
 /* ===== sedation ===== */
 const S = { drug:0, phase:0, slump:0, eye:0 };
